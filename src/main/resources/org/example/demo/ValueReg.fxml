@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane prefHeight="70.0" prefWidth="400.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.demo.ValueRegController">
+   <center>
+      <AnchorPane fx:id="Instruction" prefHeight="69.0" prefWidth="300.0">
+         <children>
+            <Button layoutX="5.0" layoutY="5.0" mnemonicParsing="false" onAction="#LDelete" prefHeight="30.0" prefWidth="30.0" text="X" />
+            <Button layoutX="40.0" layoutY="5.0" mnemonicParsing="false" onAction="#MoveUp" prefHeight="30.0" prefWidth="30.0" text="&lt;" />
+            <Button layoutX="75.0" layoutY="5.0" mnemonicParsing="false" onAction="#MoveDown" prefHeight="30.0" prefWidth="30.0" text="&gt;" />
+            <Label fx:id="Lname" layoutX="110.0" layoutY="10.0" text="Label">
+               <font>
+                  <Font size="14.0" />
+               </font></Label>
+            <Label fx:id="Larg1" layoutX="170.0" layoutY="10.0" text="Label">
+               <font>
+                  <Font size="14.0" />
+               </font></Label>
+            <Label fx:id="Larg2" layoutX="220.0" layoutY="10.0" text="Label">
+               <font>
+                  <Font size="14.0" />
+               </font></Label>
+         </children>
+      </AnchorPane>
+   </center>
+</BorderPane>
