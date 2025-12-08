@@ -28,8 +28,8 @@ public class OtherHandler implements Handler {
                 }
         }
 
-        if (handled) {
-            System.out.println("Handling other command: " + operation);
-        }
+        // if (handled) {
+        //     System.out.println("Handling other command: " + operation);
+        // }
     }
 }

@@ -21,7 +21,7 @@ public class MainFrameController implements ICpuRegisterDisplay, CommandActionsC
     private int currentCommandIndex = 0;
     private List<ValueRegController> instructionControllers = new ArrayList<>();
     private int nextCommandId = 0;
-    private DatabaseManager databaseManager;
+    private InstructionDAO_Hibernate instructionDAO;
 
     @FXML
     Label La;
@@ -69,10 +69,13 @@ public class MainFrameController implements ICpuRegisterDisplay, CommandActionsC
             args = new String[]{};
         }
 
-        Command newCommand = new Command(nextCommandId, instructionName, args);
+        Command newCommand = new Command(instructionName, args);
         model.addInstruction(newCommand);
-        databaseManager.insertCommand(newCommand);
-        nextCommandId++;
+        instructionDAO.insertCommand(newCommand);
+
+        if (newCommand.getId() != null && newCommand.getId() >= nextCommandId) {
+            nextCommandId = newCommand.getId() + 1;
+        }
         updateInstructionList();
         updateFrequencyDisplay();
 
@@ -117,7 +120,7 @@ public class MainFrameController implements ICpuRegisterDisplay, CommandActionsC
     @FXML
     void ResetProgram() {
         model.getProgram().clear();
-        databaseManager.clearAllCommands();
+        instructionDAO.clearAllCommands();
         currentCommandIndex = 0;
         cpu.reset();
         updateInstructionList();
@@ -155,10 +158,10 @@ public class MainFrameController implements ICpuRegisterDisplay, CommandActionsC
 
     @FXML
     private void initialize() {
-        databaseManager = new DatabaseManager();
+        instructionDAO = new InstructionDAO_Hibernate();
         model = new Model();
 
-        List<Command> savedCommands = databaseManager.getAllCommands();
+        List<Command> savedCommands = instructionDAO.getAllCommands();
         for (Command cmd : savedCommands) {
             model.getProgram().add(cmd);
             if (cmd.getId() >= nextCommandId) {
@@ -191,7 +194,7 @@ public class MainFrameController implements ICpuRegisterDisplay, CommandActionsC
     @Override
     public void onDeleteCommand(Command commandToDelete) {
 
-        // Find the index of the command with the given commandId
+
         int indexToDelete = -1;
         for (int i = 0; i < model.getProgram().size(); i++) {
             if (model.getProgram().get(i).getId() == commandToDelete.getId()) {
@@ -201,7 +204,7 @@ public class MainFrameController implements ICpuRegisterDisplay, CommandActionsC
         }
 
         if (indexToDelete != -1) {
-            databaseManager.deleteCommand(commandToDelete.getId());
+            instructionDAO.deleteCommand(commandToDelete.getId());
             model.getProgram().remove(indexToDelete);
 
             if (currentCommandIndex > indexToDelete) {
@@ -232,8 +235,8 @@ public class MainFrameController implements ICpuRegisterDisplay, CommandActionsC
             Collections.swap(model.getProgram().getCommands(), index, index - 1);
             Command cmd1 = model.getProgram().get(index);
             Command cmd2 = model.getProgram().get(index - 1);
-            databaseManager.updateCommand(cmd1);
-            databaseManager.updateCommand(cmd2);
+            instructionDAO.updateCommand(cmd1);
+            instructionDAO.updateCommand(cmd2);
             if (currentCommandIndex == index) {
                 currentCommandIndex--;
             } else if (currentCommandIndex == index - 1) {
@@ -253,8 +256,8 @@ public class MainFrameController implements ICpuRegisterDisplay, CommandActionsC
             Collections.swap(model.getProgram().getCommands(), index, index + 1);
             Command cmd1 = model.getProgram().get(index);
             Command cmd2 = model.getProgram().get(index + 1);
-            databaseManager.updateCommand(cmd1);
-            databaseManager.updateCommand(cmd2);
+            instructionDAO.updateCommand(cmd1);
+            instructionDAO.updateCommand(cmd2);
             if (currentCommandIndex == index) {
                 currentCommandIndex++;
             } else if (currentCommandIndex == index + 1) {
